@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="css/study.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
+	<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css" integrity="sha512-DxV+EoADOkOygM4IR9yXP8Sb2qwgidEmeqAEmDKIOfPRQZOWbXCzLC6vjbZyy0vPisbH2SyW27+ddLVCN+OMzQ==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    
+    <div class="ham">
+        <div class="ham-m"><i class="fa-solid fa-bars"></i></div>
+    </div>
+    
+    <nav class="side">
+        
+		<ul class="sides"> 
+            
+			<li class="logo"><div class="image-container" id="imageContainer3"></div></li>
+            <div class="stat"><p id="welcomeMsgInlin">Name</p></div>
+			<li>
+				<a href="home.html"><i class="fa-solid fa-pen-to-square"></i>   Quiz</a>
+			</li>
+			<li>
+				<a href="study.html"><i class="fa-solid fa-book"></i>           Study</a>
+			</li>
+            <li>
+				<a href="chat.html"><i class="fa-brands fa-rocketchat"></i>          Chat</a>
+			</li>
+			<li>
+				<a href="dashboard.html"><i class="fa fa-users"></i>   Dashboard</a>
+			</li>
+			
+		</ul>
+	</nav>
+    <div class="wrapper">
+        <div class="study-header">
+            <h3>Get Some Bonus Study Videos</h3>
+        </div>
+        <div class="study-grid">
+<div class="grid-cont red">
+    <div class="cont">
+<iframe width="100%" height="100%" src="https://www.youtube.com/embed/VoiO353U10Q?si=RF6KUDvqg7SzKWhm" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+    </div>
+</div>
+<div class="grid-cont blue">
+    <div class="cont">
+        <iframe width="100%" height="100%" src="https://www.youtube.com/embed/KUWn_TJTrnU?si=m1_5NOBl1_UPDjkF" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+    </div>
+</div><div class="grid-cont red">
+    <div class="cont">
+        <iframe width="100%" height="100%" src="https://www.youtube.com/embed/bEusrD8g-dM?si=w07zIYOcrtoZzrFQ" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+    </div>
+</div>
+<div class="grid-cont orange">
+    <div class="cont">
+        <iframe width="100%" height="100%" src="https://www.youtube.com/embed/Tt08KmFfIYQ?si=3zutV5bJgP4nojDv" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+    </div>
+</div>
+<div class="grid-cont yellow">
+    <div class="cont">
+        <iframe width="100%" height="100%" src="https://www.youtube.com/embed/s2gYq6KbhfA?si=imc8whvZa-ddi6HI" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+    </div>
+</div>
+<div class="grid-cont blue">
+    <div class="cont">
+        <iframe width="100%" height="100%" src="https://www.youtube.com/embed/-RwkZxGPQb8?si=cZ8FZpRjV7EI6KjA" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+    </div>
+</div>
+<div class="grid-cont orange">
+    <div class="cont">
+       <iframe width="100%" height="100%" src="https://www.youtube.com/embed/i5mYphUoOCs?si=JKDqmNf1fPtTX_uX" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
+</div>
+        </div>
+    </div>
+
+    <script>
+
+  const hamMenu = document.querySelector(".ham-m");
+  const sideNav = document.querySelector(".sides");
+
+  hamMenu.addEventListener("click", () => {
+    sideNav.classList.toggle("active");
+  });
+
+  // Load saved name
+  const savedNamess = localStorage.getItem("userFirstTwoNames");
+  if (savedNamess) {
+    document.getElementById("welcomeMsgInlin").textContent = `${savedNamess} `;
+  } else {
+    document.getElementById("welcomeMsgInlin").textContent = "Welcome!";
+  }
+
+  // Load saved profile picture
+  function loadProfilePictures() {
+    const savedImage = localStorage.getItem("profilePicture");
+    const imageContainer3 = document.getElementById("imageContainer3");
+
+    if (savedImage) {
+      imageContainer3.innerHTML = `<img src="${savedImage}" alt="Profile Picture">`;
+    } else {
+      imageContainer3.innerHTML = `<p>No image uploaded</p>`;
+    }
+  }
+
+  // Call on page load
+  window.addEventListener("load", loadProfilePictures);
+
+
+    </script>
+</body>
+</html>

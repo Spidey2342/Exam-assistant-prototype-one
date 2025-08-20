@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="css/dash.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
+	<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css" integrity="sha512-DxV+EoADOkOygM4IR9yXP8Sb2qwgidEmeqAEmDKIOfPRQZOWbXCzLC6vjbZyy0vPisbH2SyW27+ddLVCN+OMzQ==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    
+    <div class="ham">
+        <div class="ham-m"><i class="fa-solid fa-bars"></i></div>
+    </div>
+    
+    <nav class="side">
+        
+		<ul class="sides"> 
+            
+			<li class="logo"><div class="image-container" id="imageContainer1"></div></li>
+            <div class="stat"><p id="welkiess">Name</p></div>
+			<li>
+				<a href="home.html"><i class="fa-solid fa-pen-to-square"></i>   Quiz</a>
+			</li>
+			<li>
+				<a href="study.html"><i class="fa-solid fa-book"></i>           Study</a>
+			</li>
+            <li>
+				<a href="chat.html"><i class="fa-brands fa-rocketchat"></i>          Chat</a>
+			</li>
+			<li>
+				<a href="dashboard.html"><i class="fa fa-users"></i>   Dashboard</a>
+			</li>
+			
+		</ul>
+	</nav>
+    <div class="wrapper">
+        <div class="dashhead">
+           <div class="dashflex">
+             <div class="image-container" id="imageContainer">
+  <p>No image uploaded yet</p>
+</div>
+<div class="dashcomp">
+    <h3 id="welkies"></h3>
+    <h4 id="welkky"></h4>
+   <div class="buttonflx">
+    <div class="editicon" id="logoutBtn">
+        <p >Log-Out</p>
+    </div>
+    <div class="editicon">
+        <label for="fileUpload" class="upload-icon">Edit Profile</label>
+        <input type="file" id="fileUpload" accept="image/*" hidden>
+    </div>
+    </div>  
+</div>
+           </div>
+        </div>
+    </div>
+
+
+
+    
+    <script>
+
+        
+          const hamMenu = document.querySelector(".ham-m");
+  const sideNav = document.querySelector(".sides");
+
+  hamMenu.addEventListener("click", () => {
+    sideNav.classList.toggle("active");
+  });
+
+    const savedCourse = localStorage.getItem("userCourse");
+       if ( savedCourse) {
+        document.getElementById("welkky").textContent = savedCourse;
+    } else {
+        // If nothing saved, send back to login
+        window.location.href = "index.html"; 
+    }
+        const savedNamess = localStorage.getItem("userFirstTwoNames");
+if (savedNamess) {
+
+  document.getElementById("welkies").textContent =`${savedNamess} `;
+  document.getElementById("welkiess").textContent =`${savedNamess} `;
+
+} else {
+  document.getElementById("welkies").textContent = "Welcome!";
+}
+
+// Profile picture upload
+const fileUpload = document.getElementById("fileUpload");
+const imageContainer = document.getElementById("imageContainer");
+const images = document.getElementById("imageContainer1");
+
+// Load saved profile picture
+function loadProfilePicture() {
+  const savedImage = localStorage.getItem("profilePicture");
+  if (savedImage) {
+    imageContainer.innerHTML = `<img src="${savedImage}" alt="Uploaded Image">`;
+    images.innerHTML = `<img src="${savedImage}" alt="Uploaded Image">`;
+  } else {
+    imageContainer.innerHTML = `<p>No image uploaded yet</p>`;
+  }
+}
+
+// Save new profile picture
+fileUpload.addEventListener("change", function () {
+  const file = this.files[0];
+  if (file) {
+    const reader = new FileReader();
+    reader.onload = function (e) {
+      const imageData = e.target.result;
+      imageContainer.innerHTML = `<img src="${imageData}" alt="Uploaded Image">`;
+      images.innerHTML = `<img src="${imageData}" alt="Uploaded Image">`;
+
+      // Save to localStorage
+      localStorage.setItem("profilePicture", imageData);
+    };
+    reader.readAsDataURL(file);
+  }
+});
+
+// Load when page opens
+window.addEventListener("load", loadProfilePicture);
+
+ const logoutBtn = document.getElementById("logoutBtn");
+
+    logoutBtn.addEventListener("click", () => {
+        // Clear saved login data
+        localStorage.removeItem("userFirstTwoNames");
+        localStorage.removeItem("userCourse");
+        localStorage.removeItem("rememberMe");
+
+        // Redirect back to login page
+        window.location.href = "index.html"; // change if your login page has a different name
+    });
+    </script>
+</body>
+</html>

@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
+	<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css" integrity="sha512-DxV+EoADOkOygM4IR9yXP8Sb2qwgidEmeqAEmDKIOfPRQZOWbXCzLC6vjbZyy0vPisbH2SyW27+ddLVCN+OMzQ==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="stylesheet" href="css/home.css">
+</head>
+<body>
+    <div class="ham">
+        <div class="ham-m"><i class="fa-solid fa-bars"></i></div>
+    </div>
+    
+    <nav class="side">
+        
+		<ul class="sides"> 
+            
+			<li class="logo"><div class="image-container" id="imageContainer2"></div></li>
+            <div class="stat"><p id="welcomeMsgInline">Name</p></div>
+			<li>
+				<a href="home.html"><i class="fa-solid fa-pen-to-square"></i>   Quiz</a>
+			</li>
+			<li>
+				<a href="study.html"><i class="fa-solid fa-book"></i>           Study</a>
+			</li>
+            <li>
+				<a href="chat.html"><i class="fa-brands fa-rocketchat"></i>          Chat</a>
+			</li>
+			<li>
+				<a href="dashboard.html"><i class="fa fa-users"></i>   Dashboard</a>
+			</li>
+			
+		</ul>
+	</nav>
+
+	<div class="wrapper">
+		<div class="bigs">
+            <h2>Subjects</h2>
+            <p>Hello <span id="welcomeMsg">Name</span>, Boost your focus with bite-sized study sessions, interactive quizzes, and progress tracking all designed to make exam prep less boring and more rewarding.</p>
+        </div>
+			<div class="box-area">
+				<ul>
+                    <li data-target="english" class="select">English</li>
+                    <li data-target="pr" class="select">Product Realisation</li>
+                    <li data-target="challenge" class="select">Challenge</li>
+                    <li data-target="entrepreneurship" class="select">Entrepreneurship</li>
+                </ul>
+			</div>
+            <div class="box-grid">
+                <div class="grids challenge sworks red" >
+                    <img src="Unsplash-unsplash-QckxruozjRg.jpg" alt="">
+                    <div class="toggle">
+                        <p>Fixed Mindset</p>
+                        <div class="icon"><i class="fa-solid fa-pen-nib"></i></div>
+                    </div>
+                </div>
+                  <div class="grids entrepreneurship sworks blue">
+                    <img src="Unsplash-unsplash-QckxruozjRg.jpg" alt="">
+                    <div class="toggle">
+                         <p>Enterprise</p>
+                        <div class="icon"><i class="fa-solid fa-pen-nib"></i></div>
+                    </div>
+                </div>  
+                <div class="grids english sworks yellow">
+                    <img src="Unsplash-unsplash-QckxruozjRg.jpg" alt="">
+                    <div class="toggle">
+                         <p>CV/ Cover Letter</p>
+                        <div class="icon"><i class="fa-solid fa-pen-nib"></i></div>
+                    </div>
+                </div>
+                  <div class="grids pr sworks orange">
+                    <img src="Unsplash-unsplash-QckxruozjRg.jpg" alt="">
+                    <div class="toggle">
+                         <p>SWOT</p>
+                        <div class="icon"><i class="fa-solid fa-pen-nib"></i></div>
+                    </div>
+                </div>
+                  <div class="grids pr sworks blue">
+                    <img src="Unsplash-unsplash-QckxruozjRg.jpg" alt="">
+                    <div class="toggle">
+                         <p>Pearson</p>
+                        <div class="icon"><i class="fa-solid fa-pen-nib"></i></div>
+                    </div>
+                </div>
+                  <div class="grids english sworks red">
+                    <img src="Unsplash-unsplash-QckxruozjRg.jpg" alt="">
+                    <div class="toggle">
+                         <p>Letter writing</p>
+                        <div class="icon"><i class="fa-solid fa-pen-nib"></i></div>
+                    </div>
+                </div>
+                 <div class="grids english sworks yellow">
+                    <img src="Unsplash-unsplash-QckxruozjRg.jpg" alt="">
+                    <div class="toggle">
+                         <p>Puntuations</p>
+                        <div class="icon"><i class="fa-solid fa-pen-nib"></i></div>
+                    </div>
+                </div> 
+                <div class="grids challenge sworks red">
+                    <img src="Unsplash-unsplash-QckxruozjRg.jpg
+                    " alt="">
+                    <div class="toggle">
+                         <p>Growth Mindset</p>
+                        <div class="icon"><i class="fa-solid fa-pen-nib"></i></div>
+                    </div>
+                </div>
+            </div>
+		
+	</div><script>
+        
+
+const hamMenu = document.querySelector(".ham-m");
+const sideNav = document.querySelector(".sides");
+
+hamMenu.addEventListener("click", () => {
+  sideNav.classList.toggle("active");
+});
+
+// Load profile picture from localStorage
+function loadProfilePicture() {
+  const savedImage = localStorage.getItem("profilePicture");
+  const imageContainer2 = document.getElementById("imageContainer2");
+
+  if (savedImage) {
+    imageContainer2.innerHTML = `<img src="${savedImage}" alt="Profile Picture">`;
+  } else {
+    imageContainer2.innerHTML = `<p>No image uploaded</p>`;
+  }
+}
+
+// Call on page load
+window.addEventListener("load", loadProfilePicture);
+
+// Get saved names from localStorage
+const savedNames = localStorage.getItem("userFirstTwoNames");
+if (savedNames) {
+  document.getElementById("welcomeMsg").textContent = savedNames;
+  document.getElementById("welcomeMsgInline").textContent = savedNames;
+} else {
+  document.getElementById("welcomeMsg").textContent = "Welcome!";
+}
+document.addEventListener("DOMContentLoaded", function() {
+  const subjectButtons = document.querySelectorAll(".select");
+  const grids = document.querySelectorAll(".sworks");
+
+  // Function to show grids of a specific subject
+  function showSubject(subject) {
+    // Hide all
+    grids.forEach(grid => {
+      grid.style.display = "none";
+    });
+    // Show only the selected subject
+    document.querySelectorAll(`.${subject}`).forEach(grid => {
+      grid.style.display = "flex";
+    });
+  }
+
+  // Default: Show English grids
+  showSubject("english");
+
+  // Mark English button active
+  document.querySelector('[data-target="english"]').classList.add("active");
+
+  // Add click listeners
+  subjectButtons.forEach(button => {
+    button.addEventListener("click", () => {
+      const target = button.getAttribute("data-target");
+
+      // Show selected subject grids
+      showSubject(target);
+
+      // Update active button
+      subjectButtons.forEach(btn => btn.classList.remove("active"));
+      button.classList.add("active");
+    });
+  });
+});
+</script>
+
+</body>
+</html>

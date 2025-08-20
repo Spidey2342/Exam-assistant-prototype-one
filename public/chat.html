@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="stylesheet" href="css/chat.css" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.css"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css"
+      integrity="sha512-DxV+EoADOkOygM4IR9yXP8Sb2qwgidEmeqAEmDKIOfPRQZOWbXCzLC6vjbZyy0vPisbH2SyW27+ddLVCN+OMzQ=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <style></style>
+  <body>
+    <div class="ham">
+      <div class="ham-m"><i class="fa-solid fa-bars"></i></div>
+    </div>
+
+    <nav class="side">
+      <ul class="sides">
+        <li class="logo">
+          <div class="image-container" id="imageContainer1"></div>
+        </li>
+        <div class="stat"><p id="welkiess">Name</p></div>
+        <li>
+          <a href="home.html"
+            ><i class="fa-solid fa-pen-to-square"></i>   Quiz</a
+          >
+        </li>
+        <li>
+          <a href="#"><i class="fa-solid fa-book"></i>   Study</a>
+        </li>
+        <li>
+          <a href="#"><i class="fa-brands fa-rocketchat"></i>   Chat</a>
+        </li>
+        <li>
+          <a href="#"><i class="fa fa-users"></i>   Dashboard</a>
+        </li>
+      </ul>
+    </nav>
+    <div class="wrapper">
+      <div class="app">
+        <!-- Chat panel -->
+        <section class="chat">
+          <div class="topbar">
+            <button
+              class="icon-btn"
+              id="backBtn"
+              title="Back"
+              aria-label="Back"
+              style="display: none"
+            >
+              <!-- back arrow -->
+              <svg
+                width="22"
+                height="22"
+                viewBox="0 0 24 24"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <path
+                  d="M15 18l-6-6 6-6"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            </button>
+            <div
+              class="avatar"
+              style="background-image: linear-gradient(135deg, #4aee88, #2bd)"
+            ></div>
+            <div>
+              <div class="contact" id="contactName">Lumora AI</div>
+              <div class="status">online</div>
+            </div>
+            <div style="margin-left: auto; display: flex; gap: 8px">
+              <button class="icon-btn" title="Search" aria-label="Search">
+                <svg
+                  width="22"
+                  height="22"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  xmlns="http://www.w3.org/2000/svg"
+                >
+                  <circle
+                    cx="11"
+                    cy="11"
+                    r="7"
+                    stroke="currentColor"
+                    stroke-width="2"
+                  />
+                  <path
+                    d="M20 20l-3.5-3.5"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                  />
+                </svg>
+              </button>
+              <button class="icon-btn" title="Menu" aria-label="Menu">
+                <svg
+                  width="22"
+                  height="22"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  xmlns="http://www.w3.org/2000/svg"
+                >
+                  <circle cx="5" cy="12" r="2" fill="currentColor" />
+                  <circle cx="12" cy="12" r="2" fill="currentColor" />
+                  <circle cx="19" cy="12" r="2" fill="currentColor" />
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <div class="messages" id="messages">
+            <div class="bubble incoming">
+              Hey! This is a WhatsApp‑style UI built with just HTML, CSS and JS.
+              <div class="meta"><span class="time">12:02</span></div>
+            </div>
+            <div class="bubble outgoing">
+              Nice. I can send messages and they appear as bubbles with time and
+              ticks.
+              <div class="meta">
+                <span class="time">12:03</span
+                ><span class="ticks" aria-label="delivered">✔✔</span>
+              </div>
+            </div>
+          </div>
+
+          <form class="composer" id="composer" autocomplete="off">
+            <button
+              class="icon-btn"
+              type="button"
+              title="Attach"
+              aria-label="Attach"
+            >
+              <svg
+                width="22"
+                height="22"
+                viewBox="0 0 24 24"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <path
+                  d="M7 13l5-5a3 3 0 114 4l-7 7a5 5 0 11-7-7l8-8"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            </button>
+            <input id="input" type="text" placeholder="Message" />
+            <button class="send" id="sendBtn" type="submit" aria-label="Send">
+              <svg
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="currentColor"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <path
+                  d="M3.4 20.6l17.7-8.2a1 1 0 000-1.8L3.4 2.4a.5.5 0 00-.7.6l2.6 7.2a1 1 0 00.7.6l7.6 1.2-7.6 1.2a1 1 0 00-.7.6L2.7 20a.5.5 0 00.7.6z"
+                />
+              </svg>
+            </button>
+          </form>
+        </section>
+      </div>
+    </div>
+<script>
+  const messages = document.getElementById("messages");
+  const form = document.getElementById("composer");
+  const input = document.getElementById("input");
+
+  function timeNow() {
+    const d = new Date();
+    return d.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+  }
+
+  function scrollToBottom() {
+    messages.scrollTop = messages.scrollHeight;
+  }
+
+  function addMessage(text, type = "outgoing") {
+    const bubble = document.createElement("div");
+    bubble.className = `bubble ${type}`;
+    bubble.innerHTML = `${text.replace(
+      /</g,
+      "&lt;"
+    )}<div class="meta"><span class="time">${timeNow()}</span>${
+      type === "outgoing"
+        ? '<span class="ticks" aria-label="sent">✔✔</span>'
+        : ""
+    }</div>`;
+    messages.appendChild(bubble);
+    scrollToBottom();
+  }
+
+  // Handle form submission
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const userMessage = input.value.trim();
+    if (!userMessage) return;
+
+    // Add outgoing (user) message
+    addMessage(userMessage, "outgoing");
+    input.value = "";
+
+    try {
+      // Call your backend
+    const response = await fetch("http://localhost:3000/api/chat", {
+  method: "POST",
+  headers: { "Content-Type": "application/json" },
+  body: JSON.stringify({ message: userMessage }),
+});
+
+
+const data = await response.json();
+addMessage(data.reply, "incoming"); // backend returns { reply }
+
+    } catch (error) {
+      addMessage("⚠️ Error connecting to server", "incoming");
+      console.error(error);
+    }
+  });
+
+  // Auto-scroll to bottom initially
+  scrollToBottom();
+</script>
+
+  
+</body>
+</html>
+
+     
+
+  </body>
+</html>
